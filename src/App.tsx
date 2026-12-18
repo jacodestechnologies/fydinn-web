@@ -1,5 +1,11 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import { ThemeProvider, useTheme } from "@/contexts/ThemeContext";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -22,6 +28,10 @@ function ScrollToTop() {
 
 function Layout({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme();
+  const [searchParams] = useSearchParams();
+  // In-app WebView (MeantGo) appends ?app=1 — hide marketing chrome so the
+  // native AppBar is the only navigation chrome.
+  const hideChrome = searchParams.get("app") === "1";
 
   return (
     <div
@@ -29,9 +39,9 @@ function Layout({ children }: { children: React.ReactNode }) {
         theme === "dark" ? "bg-surface text-text-main" : "bg-warm-cream text-ink"
       }`}
     >
-      <Nav />
+      {!hideChrome && <Nav />}
       <main className="flex-1">{children}</main>
-      <Footer />
+      {!hideChrome && <Footer />}
     </div>
   );
 }
