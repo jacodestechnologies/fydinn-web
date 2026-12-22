@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import logoWhite from "@/assets/logo/meantgo-horizontal-white.svg";
+import { useDownloadHref } from "@/lib/download";
 
 const socialLinks = [
   { label: "Instagram", href: "https://www.instagram.com/meantgo/" },
@@ -40,6 +41,7 @@ const footerGroups = [
 ];
 
 export function Footer() {
+  const downloadHref = useDownloadHref();
   return (
     <footer className="border-t border-white/10 bg-[#0B0A12] text-white">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6">
@@ -91,7 +93,7 @@ export function Footer() {
                     ) : (
                       <a
                         key={link.label}
-                        href={link.href}
+                        href={link.href === "/#download" ? downloadHref : link.href}
                         className="text-sm text-white/55 transition-colors hover:text-white"
                       >
                         {link.label}
