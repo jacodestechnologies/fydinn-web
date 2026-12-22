@@ -5,7 +5,7 @@ import { DownloadAppButton } from "@/components/DownloadAppButton";
 
 // Deterministic from the app's package id (com.meantgo) — used for the intent
 // fallback specifically so it never depends on VITE_GOOGLE_PLAY_URL being set.
-// The visible download badges below still use APP_CONFIG.googlePlayUrl.
+// The visible download buttons below use the get.meantgo.com/apps smart link.
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.meantgo";
 
 export default function SharedProfile() {

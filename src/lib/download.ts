@@ -38,17 +38,11 @@ export function smartDownloadUrl(placement: Placement, platform: Platform): stri
 }
 
 /**
- * A store badge's link. On a phone it goes through the smart link, so the
- * visit is counted with its UTM tags. On a computer the smart link would send
- * people back to this site, so it opens the store page itself (Google Play
- * keeps the tags as the install referrer).
+ * A store button's link: always the smart link, which picks the store for
+ * the device (or the site on a computer). utm_term records which button.
  */
 export function storeUrl(store: "ios" | "android", placement: Placement, platform: Platform) {
-  if (platform !== "desktop") return smartDownloadUrl(placement, platform);
-  if (store === "ios") return APP_CONFIG.appStoreUrl;
-  const play = new URL(APP_CONFIG.googlePlayUrl);
-  play.searchParams.set("referrer", utm(placement, platform).toString());
-  return play.toString();
+  return `${smartDownloadUrl(placement, platform)}&utm_term=${store === "ios" ? "app_store" : "google_play"}`;
 }
 
 /**
