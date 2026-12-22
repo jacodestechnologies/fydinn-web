@@ -39,7 +39,7 @@ export default function SharedProfile() {
         Open it in the MeantGo app to see who — this link only works there.
       </p>
 
-      <DownloadAppButton align="center" className="mt-9" />
+      <DownloadAppButton placement="shared_profile" align="center" className="mt-9" />
     </div>
   );
 }

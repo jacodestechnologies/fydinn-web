@@ -21,10 +21,45 @@ export type Step = { icon: LucideIcon; eyebrow: string; title: string; body: str
 export type Testimonial = { quote: string; name: string; location: string; img: string };
 export type TrustPoint = { icon: LucideIcon; label: string; copy: string };
 
+// The three things people can say they are looking for, cycled in the band.
 export const stats: Stat[] = [
-  { value: "500K+", label: "Connections Made", detail: "real starts, not endless swipes" },
-  { value: "60+", label: "Shared Interests", detail: "ways to find common ground" },
-  { value: "3", label: "Relationship Goals", detail: "clear intent from day one" },
+  { value: "Serious", label: "relationship", detail: "for people ready to build something real" },
+  { value: "Casual", label: "dating", detail: "open, honest and easygoing" },
+  { value: "Genuine", label: "friendship", detail: "new people to share your world with" },
+];
+
+export type Faq = { question: string; answer: string; link?: { label: string; href: string } };
+
+export const faqs: Faq[] = [
+  {
+    question: "Is MeantGo free?",
+    answer:
+      "Yes. MeantGo is free to download and use. An optional Premium plan adds extras, like seeing who has already reached out to you.",
+  },
+  {
+    question: "What is an Intent?",
+    answer:
+      "An Intent is how you tell someone you are genuinely interested. They see it, take their time, and respond when they are ready. If they accept, you can start talking.",
+  },
+  {
+    question: "How is MeantGo different from swiping apps?",
+    answer:
+      "Everyone says upfront what they are looking for: a serious relationship, something casual, or friendship. Profiles lead with shared interests and a short video, so you know more about someone before you reach out.",
+  },
+  {
+    question: "How do you keep people safe?",
+    answer:
+      "Every account starts with a verified phone number, and a quick selfie check adds a verified badge to your profile. You can block or report anyone, and we remove scammers. Never send money to someone you meet on MeantGo.",
+  },
+  {
+    question: "Which phones does MeantGo work on?",
+    answer: "MeantGo is available for iPhone on the App Store and for Android on Google Play.",
+  },
+  {
+    question: "How do I delete my account?",
+    answer: "You can delete your account in the app's settings at any time.",
+    link: { label: "See how to delete your account", href: "/delete-account" },
+  },
 ];
 
 // Interests shown in the "Your interests are your introduction" card.
@@ -132,7 +167,7 @@ export const trustPoints: TrustPoint[] = [
   {
     icon: ShieldCheck,
     label: "Profile Verification",
-    copy: "Every account goes through a verification layer before going live.",
+    copy: "Every account starts with a verified phone number. A quick selfie check adds a verified badge.",
   },
   {
     icon: ShieldAlert,

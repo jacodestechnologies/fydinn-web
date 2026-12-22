@@ -15,7 +15,7 @@ const navItems = [
 
 export function Nav() {
   const { theme, toggle } = useTheme();
-  const downloadHref = useDownloadHref();
+  const downloadHref = useDownloadHref("nav");
   const location = useLocation();
   const onHome = location.pathname === "/";
   const [scrolled, setScrolled] = useState(false);

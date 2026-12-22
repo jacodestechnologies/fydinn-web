@@ -1,4 +1,4 @@
-import qrCode from "@/assets/qr-get-meantgo.svg";
+import qrCode from "@/assets/qr-get-meantgo.png";
 import { AppStoreBadges } from "./ui";
 
 export function DownloadCta() {
@@ -18,7 +18,7 @@ export function DownloadCta() {
           The connection you have been looking for is already here.
         </h2>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          <AppStoreBadges align="center" />
+          <AppStoreBadges placement="download_section" align="center" />
         </div>
 
         {/* Computers can't install the app: scan to get it on your phone. */}

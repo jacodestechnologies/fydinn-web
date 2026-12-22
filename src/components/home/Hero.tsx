@@ -1,4 +1,4 @@
-import heroImage from "@/assets/hero image 1.png";
+import heroImage from "@/assets/hero.webp";
 import { AppStoreBadges } from "./ui";
 
 export function Hero() {
@@ -54,12 +54,11 @@ export function Hero() {
         </h1>
 
         <p className="hero-sub mx-auto mt-9 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-          You have potential new connections waiting. Unlock premium to see who has already reached
-          out to you.
+          Say what you are looking for, and meet people who want the same thing.
         </p>
 
         <div className="hero-btns mt-9">
-          <AppStoreBadges align="center" />
+          <AppStoreBadges placement="hero" align="center" />
         </div>
 
         <p className="hero-note mt-5 text-sm text-white/55">

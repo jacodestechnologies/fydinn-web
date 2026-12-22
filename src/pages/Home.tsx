@@ -9,6 +9,7 @@ import { StatsBand } from "@/components/home/StatsBand";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Safety } from "@/components/home/Safety";
 import { DownloadCta } from "@/components/home/DownloadCta";
+import { Faq } from "@/components/home/Faq";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -121,6 +122,7 @@ export default function Home() {
       <StatsBand />
       {SHOW_TESTIMONIALS && <Testimonials />}
       <Safety />
+      <Faq />
       <DownloadCta />
     </div>
   );

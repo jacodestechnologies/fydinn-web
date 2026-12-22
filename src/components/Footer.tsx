@@ -15,6 +15,7 @@ const footerGroups = [
     links: [
       { label: "How It Works", href: "/#how-it-works" },
       { label: "Features", href: "/#features" },
+      { label: "FAQ", href: "/#faq" },
       { label: "Download", href: "/#download" },
     ],
   },
@@ -41,7 +42,7 @@ const footerGroups = [
 ];
 
 export function Footer() {
-  const downloadHref = useDownloadHref();
+  const downloadHref = useDownloadHref("footer");
   return (
     <footer className="border-t border-white/10 bg-[#0B0A12] text-white">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6">
