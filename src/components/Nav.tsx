@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useDownloadHref } from "@/lib/download";
 import logoColor from "@/assets/logo/meantgo-horizontal.svg";
 import logoWhite from "@/assets/logo/meantgo-horizontal-white.svg";
 
@@ -9,11 +10,12 @@ const navItems = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Features", href: "/#features" },
   { label: "Safety", href: "/#safety" },
-  { label: "Download", href: "/#download" },
+  { label: "Download", href: "/#download", download: true },
 ];
 
 export function Nav() {
   const { theme, toggle } = useTheme();
+  const downloadHref = useDownloadHref("nav");
   const location = useLocation();
   const onHome = location.pathname === "/";
   const [scrolled, setScrolled] = useState(false);
@@ -55,7 +57,7 @@ export function Nav() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={"download" in item ? downloadHref : item.href}
                 className={`text-sm font-medium transition-colors ${
                   overHero ? "text-white/80 hover:text-white" : "text-ink/55 hover:text-ink"
                 }`}
@@ -85,7 +87,7 @@ export function Nav() {
           </button>
 
           <a
-            href="/#download"
+            href={downloadHref}
             className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-px ${
               overHero
                 ? "bg-white text-brand shadow-[0_2px_12px_rgba(0,0,0,0.18)] hover:shadow-[0_4px_18px_rgba(0,0,0,0.28)]"

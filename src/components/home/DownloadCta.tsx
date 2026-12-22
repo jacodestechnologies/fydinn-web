@@ -1,3 +1,4 @@
+import qrCode from "@/assets/qr-get-meantgo.png";
 import { AppStoreBadges } from "./ui";
 
 export function DownloadCta() {
@@ -17,7 +18,24 @@ export function DownloadCta() {
           The connection you have been looking for is already here.
         </h2>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          <AppStoreBadges align="center" />
+          <AppStoreBadges placement="download_section" align="center" />
+        </div>
+
+        {/* Computers can't install the app: scan to get it on your phone. */}
+        <div className="mx-auto mt-12 hidden w-fit items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 pr-7 text-left md:flex">
+          <img
+            src={qrCode}
+            alt="QR code that opens the MeantGo app download"
+            width={112}
+            height={112}
+            className="size-28 rounded-xl bg-white p-2.5"
+          />
+          <div>
+            <p className="text-base font-semibold text-white">On your computer?</p>
+            <p className="mt-1 max-w-[15rem] text-sm leading-relaxed text-white/55">
+              Scan with your phone camera to get MeantGo for iPhone or Android.
+            </p>
+          </div>
         </div>
       </div>
     </section>

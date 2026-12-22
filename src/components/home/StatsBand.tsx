@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mapImg from "@/assets/map--meantgo.png";
+import mapImg from "@/assets/world-map.png";
 import { stats } from "./data";
 import { Stars } from "./ui";
 
@@ -35,6 +35,9 @@ export function StatsBand() {
           fade ? "opacity-0" : "opacity-100"
         }`}
       >
+        <p className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-white/50">
+          Say what you are looking for
+        </p>
         {stat.stars && (
           <div className="mb-4 flex justify-center">
             <Stars count={5} />

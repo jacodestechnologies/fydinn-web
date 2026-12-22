@@ -1,7 +1,8 @@
 import walkingImg from "@/assets/walkingg.png";
-import seeThemImg from "@/assets/see-them.png";
+import seeThemImg from "@/assets/see-them.webp";
 import intentsImg from "@/assets/Group-15.png";
 import { DownloadAppButton } from "@/components/DownloadAppButton";
+import type { Placement } from "@/lib/download";
 import { commonGround } from "./data";
 
 export function StarFilled({ className }: { className?: string }) {
@@ -44,8 +45,14 @@ export function SectionLabel({ children, light }: { children: string; light?: bo
   );
 }
 
-export function AppStoreBadges({ align = "start" }: { align?: "start" | "center" }) {
-  return <DownloadAppButton align={align} />;
+export function AppStoreBadges({
+  placement,
+  align = "start",
+}: {
+  placement: Placement;
+  align?: "start" | "center";
+}) {
+  return <DownloadAppButton placement={placement} align={align} />;
 }
 
 /*

@@ -18,10 +18,23 @@ import DeleteAccount from "@/pages/DeleteAccount";
 import ChildSafety from "@/pages/ChildSafety";
 import SharedProfile from "@/pages/SharedProfile";
 
+const HOME_TITLE = "MeantGo — Explore with Intent";
+
+const PAGE_TITLES: Record<string, string> = {
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Service",
+  "/cookies": "Cookie Policy",
+  "/contact": "Contact",
+  "/delete-account": "Delete Your Account",
+  "/child-safety": "Child Safety",
+};
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
+    const page = PAGE_TITLES[pathname.replace(/\/+$/, "")];
+    document.title = page ? `${page} · MeantGo` : HOME_TITLE;
   }, [pathname]);
   return null;
 }
