@@ -7,9 +7,8 @@ import {
   Clock,
   Send,
   Check,
-  Instagram,
-  Facebook,
 } from "lucide-react";
+import { socialLinks } from "@/lib/socials";
 
 const contactChannels = [
   {
@@ -35,11 +34,6 @@ const contactChannels = [
     sub: "Headquarters",
     value: "3832 Roxberry Hill Lane, Buford, GA 30518-8541",
   },
-];
-
-const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/meantgo/", icon: Instagram },
-  { label: "Facebook", href: "https://www.facebook.com/MeantGoApp.", icon: Facebook },
 ];
 
 const subjects = [
@@ -104,8 +98,8 @@ export default function Contact() {
             ))}
 
             {/* Social */}
-            <div className="flex gap-5 py-4">
-              {socialLinks.map(({ label, href, icon: Icon }) => (
+            <div className="flex flex-wrap gap-x-5 gap-y-3 py-4">
+              {socialLinks.map(({ label, href, icon }) => (
                 <a
                   key={label}
                   href={href}
@@ -113,7 +107,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink/55 hover:text-brand transition-colors"
                 >
-                  <Icon className="size-4" aria-hidden="true" />
+                  <i className={`${icon} text-base leading-none`} aria-hidden="true" />
                   {label}
                 </a>
               ))}

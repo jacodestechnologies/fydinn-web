@@ -1,13 +1,7 @@
 import { Link } from "react-router-dom";
 import logoWhite from "@/assets/logo/meantgo-horizontal-white.svg";
 import { useDownloadHref } from "@/lib/download";
-
-const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/meantgo/" },
-  { label: "Facebook", href: "https://www.facebook.com/MeantGoApp." },
-  { label: "TikTok", href: "#" },
-  { label: "X", href: "#" },
-];
+import { socialLinks } from "@/lib/socials";
 
 const footerGroups = [
   {
@@ -65,7 +59,8 @@ export function Footer() {
                 <a
                   key={label}
                   href={href}
-                  {...(href !== "#" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-xs font-semibold text-white/45 transition-colors hover:text-brand-light"
                 >
                   {label}
