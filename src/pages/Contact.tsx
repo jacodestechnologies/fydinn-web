@@ -1,13 +1,5 @@
-import { useState } from "react";
-import {
-  Mail,
-  MapPin,
-  Shield,
-  ShieldAlert,
-  Clock,
-  Send,
-  Check,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Mail, MapPin, Shield, ShieldAlert, Clock, Send } from "lucide-react";
 import { socialLinks } from "@/lib/socials";
 
 const contactChannels = [
@@ -37,20 +29,47 @@ const contactChannels = [
 ];
 
 const subjects = [
-  "General question",
-  "Report a scam or suspicious user/ad",
-  "Account or login help",
-  "Report a problem",
-  "Privacy request",
-  "Partnership or press",
+  { label: "General question", to: "support@meantgo.com" },
+  { label: "Report a scam or suspicious user/ad", to: "safety@meantgo.com" },
+  { label: "Account or login help", to: "support@meantgo.com" },
+  { label: "Report a problem", to: "support@meantgo.com" },
+  { label: "Privacy request", to: "privacy@meantgo.com" },
+  { label: "Partnership or press", to: "support@meantgo.com" },
 ];
 
+type Draft = { to: string; body: string; href: string };
+
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [copied, setCopied] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (draft) panelRef.current?.scrollIntoView({ block: "center" });
+  }, [draft]);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    const data = new FormData(e.currentTarget);
+    const subject = String(data.get("subject"));
+    const to = subjects.find((s) => s.label === subject)?.to ?? "support@meantgo.com";
+    const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      body.replace(/\r?\n/g, "\r\n"),
+    )}`;
+    setCopied(false);
+    setDraft({ to, body, href });
+    window.location.href = href;
+  }
+
+  async function copyMessage() {
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft.body);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
@@ -126,24 +145,40 @@ export default function Contact() {
 
         {/* Form */}
         <div>
-          {sent ? (
-            <div className="rounded-2xl border border-brand/20 bg-brand/5 p-10 sm:p-12 text-center h-full flex flex-col justify-center min-h-[24rem]">
+          {draft && (
+            <div
+              ref={panelRef}
+              role="status"
+              className="rounded-2xl border border-brand/20 bg-brand/5 p-10 sm:p-12 text-center h-full flex flex-col justify-center min-h-[24rem]"
+            >
               <div className="grid size-14 place-items-center rounded-full bg-brand/15 text-brand mx-auto mb-5">
-                <Check className="size-7" aria-hidden="true" />
+                <Mail className="size-7" aria-hidden="true" />
               </div>
-              <h2 className="text-2xl font-semibold tracking-tight text-ink mb-2">Message sent</h2>
+              <h2 className="text-2xl font-semibold tracking-tight text-balance text-ink mb-2">
+                Almost done. Press send in your email app
+              </h2>
               <p className="text-ink/60 max-w-sm mx-auto">
-                Thanks for reaching out. We'll get back to you within 24–48 hours at the email you
-                provided.
+                We've put your message in a new email. It only reaches us once you send it.
               </p>
-              <button
-                onClick={() => setSent(false)}
-                className="mt-6 mx-auto text-sm font-semibold text-brand hover:underline"
-              >
-                Send another message
-              </button>
+              <p className="mt-5 text-sm text-ink/60 max-w-sm mx-auto">
+                Nothing opened? Copy your message and email it to{" "}
+                <a href={draft.href} className="font-semibold text-brand hover:underline">
+                  {draft.to}
+                </a>
+                .
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold text-brand">
+                <button type="button" onClick={copyMessage} className="hover:underline">
+                  {copied ? "Copied" : "Copy message"}
+                </button>
+                <button type="button" onClick={() => setDraft(null)} className="hover:underline">
+                  Back to the form
+                </button>
+              </div>
             </div>
-          ) : (
+          )}
+          {/* Stays mounted so going back keeps what was typed */}
+          <div hidden={draft !== null}>
             <form
               onSubmit={handleSubmit}
               className="rounded-2xl border border-ink/10 bg-surface-muted/30 p-6 sm:p-8 space-y-5"
@@ -152,6 +187,7 @@ export default function Contact() {
                 <Field label="Name" htmlFor="name">
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     required
                     placeholder="Your name"
@@ -161,6 +197,7 @@ export default function Contact() {
                 <Field label="Email" htmlFor="email">
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     required
                     placeholder="you@example.com"
@@ -170,13 +207,13 @@ export default function Contact() {
               </div>
 
               <Field label="Subject" htmlFor="subject">
-                <select id="subject" required defaultValue="" className={inputClass}>
+                <select id="subject" name="subject" required defaultValue="" className={inputClass}>
                   <option value="" disabled>
                     Choose a topic
                   </option>
-                  {subjects.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
+                  {subjects.map(({ label }) => (
+                    <option key={label} value={label}>
+                      {label}
                     </option>
                   ))}
                 </select>
@@ -185,6 +222,7 @@ export default function Contact() {
               <Field label="Message" htmlFor="message">
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={6}
                   placeholder="Tell us what's on your mind..."
@@ -198,7 +236,7 @@ export default function Contact() {
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white shadow-[0_2px_8px_rgba(124,58,237,0.35)] transition-all hover:-translate-y-px hover:shadow-[0_4px_16px_rgba(124,58,237,0.45)]"
                 >
                   <Send className="size-4" aria-hidden="true" />
-                  Send Message
+                  Continue in Email
                 </button>
                 <p className="text-xs text-ink/45">
                   By sending, you agree to our{" "}
@@ -209,7 +247,7 @@ export default function Contact() {
                 </p>
               </div>
             </form>
-          )}
+          </div>
         </div>
       </div>
     </div>
